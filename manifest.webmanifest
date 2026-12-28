@@ -1,0 +1,9 @@
+{
+  "name": "ExamForge — SSC & RRB NTPC Practice Lab",
+  "short_name": "ExamForge",
+  "description": "2,000 source-based General Awareness MCQs for SSC and RRB NTPC practice.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101a32"
+}

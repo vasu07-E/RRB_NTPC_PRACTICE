@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="A 2,000-question SSC and RRB NTPC General Awareness practice lab built from your source cheat sheet.">
+  <title>ExamForge — SSC & RRB NTPC Practice Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EF</div>
+        <div><strong>ExamForge</strong><span>SSC · RRB NTPC</span></div>
+      </div>
+      <div class="side-label">YOUR WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">▣</span> Practice setup</button>
+        <button class="nav-item" data-view="mistakes"><span class="nav-icon">↻</span> Mistake bank <span class="nav-count" id="mistakeNavCount">0</span></button>
+        <button class="nav-item" data-view="bookmarks"><span class="nav-icon">☆</span> Bookmarks <span class="nav-count" id="bookmarkNavCount">0</span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Fact library <span class="nav-count">2k</span></button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Test history</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="source-card">
+        <div class="source-icon">PDF</div>
+        <strong>Source-linked learning</strong>
+        <p>Every question points back to its source page.</p>
+        <a href="source.pdf" target="_blank" rel="noopener">Open original PDF ↗</a>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> Local progress saving is on
+        <small>Your data stays in this browser.</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="crumb"><span>Practice Lab</span><b>/</b><strong id="crumbCurrent">Overview</strong></div>
+        <div class="top-actions">
+          <span class="source-pill"><i></i> 2,000 source-based MCQs</span>
+          <button class="icon-button" id="exportBtn" title="Export your progress" aria-label="Export progress">⇩</button>
+          <button class="icon-button" id="importBtn" title="Import a progress backup" aria-label="Import progress">⇧</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero-row">
+          <div>
+            <div class="eyebrow">YOUR GENERAL AWARENESS COMMAND CENTRE</div>
+            <h1>Build recall that holds<br><em>under exam pressure.</em></h1>
+            <p class="hero-copy">A structured question bank covering the facts in your uploaded cheat sheet, using SSC and RRB NTPC-style MCQs.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" id="startLearningBtn">Start practising <span>→</span></button>
+              <button class="btn btn-secondary" id="resumeBtn">Resume last session</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-core"><span>2,000</span><small>MCQs</small></div>
+            <div class="float-tag tag-one">Recall</div><div class="float-tag tag-two">Revise</div><div class="float-tag tag-three">Retain</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Questions attempted</span><span class="stat-icon blue">✓</span></div><strong id="statAttempted">0</strong><small>Unique questions answered</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Accuracy</span><span class="stat-icon green">◎</span></div><strong id="statAccuracy">—</strong><small id="accuracyCaption">Build your first data point</small></article>
+          <article class="stat-card"><div class="stat-top"><span>To revise</span><span class="stat-icon orange">↻</span></div><strong id="statMistakes">0</strong><small>Questions answered incorrectly</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Bookmarked</span><span class="stat-icon purple">☆</span></div><strong id="statBookmarks">0</strong><small>Facts saved for later</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><div class="eyebrow">COVERAGE TRACKER</div><h2>Your 2,000-question journey</h2></div><span class="muted" id="coveragePercent">0% covered</span></div>
+            <div class="coverage-line"><div id="coverageBar"></div></div>
+            <div class="coverage-meta"><span><b id="coverageDone">0</b> attempted</span><span><b id="coverageLeft">2,000</b> remaining</span></div>
+            <div class="topic-mini-list" id="topicMiniList"></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="eyebrow">PICK UP THE PACE</div><h2>Choose your next drill</h2>
+            <p class="muted">Short, focused rounds are easier to review properly than endless scrolling.</p>
+            <button class="quick-action" data-quick="20"><span class="quick-number">20</span><span><b>Quick revision</b><small>20 random questions · no timer</small></span><span class="arrow">→</span></button>
+            <button class="quick-action" data-quick="50"><span class="quick-number">50</span><span><b>Topic endurance</b><small>50 questions · build consistency</small></span><span class="arrow">→</span></button>
+            <button class="quick-action" data-quick="100"><span class="quick-number">100</span><span><b>Full practice set</b><small>100 questions · exam scoring</small></span><span class="arrow">→</span></button>
+          </section>
+        </div>
+        <div class="notice-row"><span class="notice-symbol">i</span><p><b>Know what this bank is:</b> These are newly constructed practice questions based on the facts in your PDF. They are not represented as authenticated SSC or RRB previous-year questions. This bank covers General Awareness / General Studies only.</p></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-heading"><div class="eyebrow">PRACTICE CONFIGURATION</div><h1>Set up your next round.</h1><p>Choose a topic, difficulty and test style. Your answers and mistakes are saved automatically in this browser.</p></div>
+        <div class="setup-layout">
+          <section class="panel setup-card">
+            <div class="setup-section"><h3>1. Choose your exam pattern</h3><div class="segmented" id="examSegment"><button class="selected" data-exam="rrb">RRB NTPC</button><button data-exam="ssc">SSC CGL / CHSL</button><button data-exam="practice">Untimed practice</button></div><div class="scoring-note" id="scoringNote">RRB-style scoring: +1 for correct, −⅓ for incorrect, 0 for unattempted.</div></div>
+            <div class="setup-section"><h3>2. Select your question pool</h3><div class="form-grid"><label>Topic<select id="topicSelect"><option value="all">All topics</option></select></label><label>Difficulty<select id="difficultySelect"><option value="all">All levels</option><option>Moderate</option><option>Hard</option></select></label><label>Question count<select id="countSelect"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="25">25 questions</option><option value="50">50 questions</option><option value="100">100 questions</option><option value="200">200 questions</option><option value="500">500 questions</option><option value="2000">All 2,000 questions</option></select></label><label>Question order<select id="orderSelect"><option value="random">Random order</option><option value="source">PDF order</option><option value="new">Least attempted first</option></select></label></div><div class="pool-hint" id="poolHint">2,000 questions available in this pool.</div></div>
+            <div class="setup-section"><h3>3. Choose the session type</h3><div class="session-cards"><button class="session-card selected" data-session="practice"><span class="session-symbol">✎</span><b>Learning practice</b><small>Submit one answer at a time and see the explanation immediately.</small></button><button class="session-card" data-session="mock"><span class="session-symbol">◷</span><b>Mock test</b><small>Answer the full set first. Score and explanations appear after submission.</small></button></div></div>
+            <div class="setup-footer"><div><b id="setupCount">20</b><span> questions in this round</span></div><button class="btn btn-primary" id="launchQuiz">Start this session <span>→</span></button></div>
+          </section>
+          <aside class="panel exam-side"><div class="eyebrow">SCORING GUIDE</div><h3 id="scoringTitle">RRB NTPC</h3><div class="score-rule"><span>Correct</span><b id="positiveMark">+1</b></div><div class="score-rule"><span>Incorrect</span><b class="negative" id="negativeMark">−0.33</b></div><div class="score-rule"><span>Unattempted</span><b>0</b></div><div class="side-divider"></div><p>For the mock test, the timer is set to 30 seconds per question. You can submit early at any time.</p><div class="exam-tip"><b>Exam tip</b><span>Do not guess blindly. Negative marking makes elimination and accuracy more valuable than raw attempts.</span></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-quiz"><div id="quizMount"></div></section>
+      <section class="view" id="view-results"><div id="resultsMount"></div></section>
+
+      <section class="view" id="view-mistakes">
+        <div class="page-heading"><div class="eyebrow">RETRIEVAL PRACTICE</div><h1>Your mistake bank.</h1><p>Every question answered incorrectly is collected here. Answer it correctly in a retest to clear it.</p></div>
+        <div class="list-toolbar"><span id="mistakeCountLabel">0 questions to revise</span><button class="btn btn-primary btn-small" id="retakeMistakes">Retest mistakes →</button></div>
+        <div class="question-list" id="mistakeList"></div>
+      </section>
+
+      <section class="view" id="view-bookmarks">
+        <div class="page-heading"><div class="eyebrow">SAVED FACTS</div><h1>Your bookmarks.</h1><p>Save confusing facts and revisit them in a focused practice round.</p></div>
+        <div class="list-toolbar"><span id="bookmarkCountLabel">0 bookmarked questions</span><button class="btn btn-primary btn-small" id="practiceBookmarks">Practise bookmarks →</button></div>
+        <div class="question-list" id="bookmarkList"></div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading"><div class="eyebrow">SOURCE INDEX</div><h1>Explore the fact library.</h1><p>Search across all 2,000 questions, facts, topics and source-page references.</p></div>
+        <div class="library-toolbar"><div class="searchbox"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search a fact, question, term or answer…"></div><select id="libraryTopic"><option value="all">All topics</option></select><select id="libraryLevel"><option value="all">All levels</option><option>Moderate</option><option>Hard</option></select></div>
+        <div class="library-meta"><span id="libraryCount">Showing 2,000 facts</span><a href="source.pdf" target="_blank" rel="noopener">Open original PDF ↗</a></div>
+        <div class="library-grid" id="libraryGrid"></div>
+        <div class="pagination"><button id="libraryPrev" class="btn btn-secondary btn-small">← Previous</button><span id="libraryPageLabel">Page 1</span><button id="libraryNext" class="btn btn-secondary btn-small">Next →</button></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><div class="eyebrow">PERFORMANCE RECORD</div><h1>Test history.</h1><p>Your submitted mock tests and practice rounds are listed here.</p></div>
+        <div class="history-summary" id="historySummary"></div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <footer class="main-footer"><span>EXAMFORGE · GENERAL AWARENESS PRACTICE</span><span>Built from your PDF · Progress stored on this device</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
